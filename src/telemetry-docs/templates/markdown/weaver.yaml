@@ -1,0 +1,76 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
+
+# Weaver configuration for service-centric telemetry documentation
+# This generates one markdown page per service from the telemetry schema.
+# Rendered with `weaver registry generate --v2`, so every filter receives the
+# v2 resolved registry (.registry.attributes, .registry.attribute_groups,
+# .registry.metrics).
+#
+# Naming conventions:
+# - service.<name>: Service-specific attribute groups (used by individual services)
+# - annotations.service on a metric: the service(s) that emit it, separated by ", "
+# - business domain: the file an attribute is defined in, taken from
+#   provenance.path (attributes/product.yaml -> product)
+
+templates:
+  # Generate mkdocs.yml with dynamic navigation
+  # Inherits from mkdocs-base.yml for static configuration
+  - pattern: mkdocs_nav.yml.j2
+    filter: >
+      {
+        registries: [.registry.attributes[] | .provenance.path | split("/") | last | split(".") | first] | unique | map({name: .}),
+        services: ([.registry.attribute_groups[] | select(.id | startswith("service.")) | .id | split(".") | .[1]] +
+          [.registry.metrics[] | select(.annotations.service != null) | .annotations.service | split(", ") | .[]]) | unique | map({name: .})
+      }
+    application_mode: single
+    file_name: mkdocs.yml
+
+  # Generate README.md home page with service overview
+  - pattern: readme.md.j2
+    filter: "."
+    application_mode: single
+    file_name: README.md
+
+  # Generate per-service documentation pages
+  # Each service gets its own page with all its attribute groups and metrics
+  - pattern: service.md.j2
+    filter: >
+      (.registry.attribute_groups | map(select(.id | startswith("service.")))) as $services |
+      (.registry.metrics | map(select(.annotations.service != null))) as $metrics |
+      (($services | map(.id | split(".") | .[1])) + ($metrics | map(.annotations.service | split(", ") | .[]))) | unique | map(
+        . as $svc_name |
+        {
+          id: $svc_name,
+          groups: [$services[] | select((.id | split(".") | .[1]) == $svc_name)],
+          metrics: [$metrics[] | select([.annotations.service | split(", ") | .[] | select(. == $svc_name)] | length > 0)]
+        }
+      )
+    application_mode: each
+    file_name: services/{{ ctx.id | snake_case }}.md
+
+  # Generate one attribute page per business domain
+  - pattern: registry.md.j2
+    filter: >
+      .registry.attributes
+      | group_by(.provenance.path | split("/") | last | split(".") | first)
+      | map({id: (.[0].provenance.path | split("/") | last | split(".") | first), attributes: .})
+    application_mode: each
+    file_name: attributes/{{ ctx.id | snake_case }}.md
+
+# Acronyms to preserve in title case transformations
+acronyms:
+  - AI
+  - API
+  - CPU
+  - DB
+  - DNS
+  - GCP
+  - HTTP
+  - ID
+  - LLM
+  - OTel
+  - RPC
+  - SQL
+  - TLS
+  - URL

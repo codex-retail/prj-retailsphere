@@ -3,7 +3,7 @@
 
 ---
 
-# E-Commerce DevSecOps — Day 02: Astronomy Shop Deployment
+# E-Commerce DevSecOps — Day 02: Project Reatail Sphere
 
 **CloudOps Engineering | Sprint 1 — Project Onboarding & Knowledge Transfer**
 
@@ -87,9 +87,9 @@ docker run --rm hello-world
 ```bash
 cd /workspaces
 
-git clone https://github.com/cloudops-engineering/ecom-project-astronomy.git
+git clone https://github.com/codex-retail/prj-retailsphere.git
 
-cd ecom-project-astronomy
+cd prj-retailsphere
 
 git switch develop
 

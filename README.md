@@ -1,178 +1,357 @@
-<!-- markdownlint-disable-next-line -->
-# <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" alt="OTel logo" width="45"> OpenTelemetry Demo
+<img width="1478" height="718" alt="image" src="https://github.com/user-attachments/assets/ba22041b-c49a-4494-bd4e-c43c0f24a3ac" />
 
-[![Slack](https://img.shields.io/badge/slack-@cncf/otel/demo-brightgreen.svg?logo=slack)](https://cloud-native.slack.com/archives/C03B4CWV4DA)
-[![Version](https://img.shields.io/github/v/release/open-telemetry/opentelemetry-demo?color=blueviolet)](https://github.com/open-telemetry/opentelemetry-demo/releases)
-[![Commits](https://img.shields.io/github/commits-since/open-telemetry/opentelemetry-demo/latest?color=ff69b4&include_prereleases)](https://github.com/open-telemetry/opentelemetry-demo/graphs/commit-activity)
-[![Downloads](https://img.shields.io/docker/pulls/otel/demo)](https://hub.docker.com/r/otel/demo)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?color=red)](https://github.com/open-telemetry/opentelemetry-demo/blob/main/LICENSE)
-[![Telemetry Tests](https://github.com/open-telemetry/opentelemetry-demo/actions/workflows/run-telemetry-tests.yml/badge.svg)](https://github.com/open-telemetry/opentelemetry-demo/actions/workflows/run-telemetry-tests.yml)
-[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/opentelemetry-demo)](https://artifacthub.io/packages/helm/opentelemetry-helm/opentelemetry-demo)
-[![FOSSA Status](https://app.fossa.com/api/projects/custom%2B162%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-demo.svg?type=shield&issueType=license)](https://app.fossa.com/projects/custom%2B162%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-demo?ref=badge_shield&issueType=license)
-[![FOSSA Status](https://app.fossa.com/api/projects/custom%2B162%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-demo.svg?type=shield&issueType=security)](https://app.fossa.com/projects/custom%2B162%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-demo?ref=badge_shield&issueType=security)
-[![OpenSSF Scorecard for opentelemetry-demo](https://api.scorecard.dev/projects/github.com/open-telemetry/opentelemetry-demo/badge)](https://scorecard.dev/viewer/?uri=github.com/open-telemetry/opentelemetry-demo)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/9247/badge)](https://www.bestpractices.dev/en/projects/9247)
 
-## Welcome to the OpenTelemetry Astronomy Shop Demo
+---
 
-This repository contains the OpenTelemetry Astronomy Shop, a microservice-based
-distributed system intended to illustrate the implementation of OpenTelemetry in
-a near real-world environment.
+# E-Commerce DevSecOps — Day 02: Astronomy Shop Deployment
 
-Our goals are threefold:
+**CloudOps Engineering | Sprint 1 — Project Onboarding & Knowledge Transfer**
 
-- Provide a realistic example of a distributed system that can be used to
-  demonstrate OpenTelemetry instrumentation and observability.
-- Build a base for vendors, tooling authors, and others to extend and
-  demonstrate their OpenTelemetry integrations.
-- Create a living example for OpenTelemetry contributors to use for testing new
-  versions of the API, SDK, and other components or enhancements.
+## 1. Jira Ticket
 
-We've already made [huge
-progress](https://github.com/open-telemetry/opentelemetry-demo/blob/main/CHANGELOG.md),
-and development is ongoing. We hope to represent the full feature set of
-OpenTelemetry across its languages in the future.
+| Field | Details |
+|---|---|
+| Ticket | [ECD-13](https://abhipraydh96.atlassian.net/browse/ECD-13) |
+| Title | Run local Astronomy Shop baseline |
+| Epic | Project Onboarding & KT |
+| Priority | High |
+| Business Requirement | Validate the existing application before cloud implementation. |
+| Acceptance Criteria | Deploy the application, perform functional testing, troubleshoot issues and document findings. |
 
-If you'd like to help (**which we would love**), check out our [contributing
-guidance](./CONTRIBUTING.md).
+**GitHub Repository:** https://github.com/cloudops-engineering/ecom-devops
 
-If you'd like to extend this demo or maintain a fork of it, read our
-[fork guidance](https://opentelemetry.io/docs/demo/forking/).
+**Confluence Documentation:** https://abhipraydh96.atlassian.net/wiki/spaces/ECD/pages/1441793
 
-## Quick start
+## 2. Objective
 
-You can be up and running with the demo in a few minutes. Check out the docs for
-your preferred deployment method:
+Establish a working baseline of the Astronomy Shop microservices application using Docker Compose in GitHub Codespaces before implementing cloud infrastructure and CI/CD automation.
 
-- [Docker](https://opentelemetry.io/docs/demo/docker_deployment/)
-- [Kubernetes](https://opentelemetry.io/docs/demo/kubernetes_deployment/)
+## 3. Prerequisites
 
-## Documentation
+| Component | Recommended Configuration |
+|---|---|
+| Operating System | Ubuntu |
+| CPU | 2 cores minimum for the initial attempt; 4 cores preferred |
+| RAM | 8 GB |
+| Storage | 32 GB |
+| Tools | Git, Docker, Docker Compose, Make, Curl |
 
-For detailed documentation, see [Demo Documentation][docs]. If you're curious
-about a specific feature, the [docs landing page][docs] can point you in the
-right direction.
+## 4. Create GitHub Codespace
 
-## Demos featuring the Astronomy Shop
+1. Open the GitHub repository.
+2. Click Code.
+3. Select Codespaces.
+4. Create a new Codespace.
+5. Open the terminal.
 
-We welcome any vendor to fork the project to demonstrate their services and
-adding a link below. The community is committed to maintaining the project and
-keeping it up to date for you.
+## 5. Verify System Resources
 
-|                           |                |                                  |
-|---------------------------|----------------|----------------------------------|
-| [AlibabaCloud LogService] | [Google Cloud] | [Rootprint]                      |
-| [Amazon Web Services]     | [Grafana Labs] | [Sentry]                         |
-| [Apache Doris]            | [Guance]       | [ServiceNow Cloud Observability] |
-| [AppDynamics]             | [Honeycomb.io] | [SigNoz]                         |
-| [Aspecto]                 | [Instana]      | [SolarWinds Observability]       |
-| [Axiom]                   | [Kloudfuse]    | [Splunk]                         |
-| [Axoflow]                 | [Kopai]        | [Sumo Logic]                     |
-| [Azure Data Explorer]     | [Last9]        | [Tayga]                          |
-| [Bronto]                  | [Liatrio]      | [TelemetryHub]                   |
-| [Causely]                 | [Logz.io]      | [Teletrace]                      |
-| [ClickStack]              | [New Relic]    | [Tinybird]                       |
-| [Coralogix]               | [Oodle]        | [Trace0]                         |
-| [Dash0]                   | [OpenObserve]  | [Tracetest]                      |
-| [Datadog]                 | [OpenSearch]   | [Tsuga]                          |
-| [Dynatrace]               | [Oracle]       | [Uptrace]                        |
-| [Elastic]                 | [Parseable]    | [VictoriaMetrics]                |
+```bash
+nproc
+free -h
+df -h
+cat /etc/os-release
+```
 
-## Contributing
+## 6. Install Required Utilities
 
-To get involved with the project see our [CONTRIBUTING](CONTRIBUTING.md)
-documentation. Our [SIG Calls](CONTRIBUTING.md#join-a-sig-call) are every other
-Wednesday at 8:30 AM PST and anyone is welcome.
+```bash
+sudo apt update
+sudo apt install -y git curl wget make jq unzip
+```
 
-New to CNCF Slack? [Create an account](https://slack.cncf.io/) first, then join
-us in
-[`#otel-community-demo`](https://cloud-native.slack.com/archives/C03B4CWV4DA).
+Verify Docker and Docker Compose:
 
-### Maintainers
+```bash
+docker --version
+docker compose version
+docker info
+```
 
-- [Cyrille Le Clerc](https://github.com/cyrille-leclerc), Datadog
-- [Juliano Costa](https://github.com/julianocosta89), Dash0
-- [Shenoy Pratik](https://github.com/ps48), AWS OpenSearch
+If Docker Compose is missing on an Ubuntu system using distribution-provided Docker packages:
 
-For more information about the maintainer role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#maintainer).
+```bash
+sudo apt install -y docker-compose-v2
+```
 
-### Approvers
+If Docker was installed from Docker's official APT repository, install `docker-compose-plugin` instead.
 
-- [D&#xF3;nal O'Sullivan](https://github.com/osullivandonal), Elastic
-- [Matthew Wimpelberg](https://github.com/mwimpelberg28), Grafana Labs
-- [Piotr Kie&#x142;kowicz](https://github.com/Kielek), Splunk
+Test Docker:
 
-For more information about the approver role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#approver).
+```bash
+docker run --rm hello-world
+```
 
-### Emeritus
+## 7. Clone the Application Repository
 
-- [Austin Parker](https://github.com/austinlparker), Maintainer
-- [Carter Socha](https://github.com/cartersocha), Maintainer
-- [Cedric Ziel](https://github.com/cedricziel), Approver
-- [Michael Maxwell](https://github.com/mic-max), Approver
-- [Mikko Viitanen](https://github.com/mviitane), Maintainer
-- [Morgan McLean](https://github.com/mtwo), Approver
-- [Penghan Wang](https://github.com/wph95), Approver
-- [Pierre Tessier](https://github.com/puckpuck), Maintainer
-- [Reiley Yang](https://github.com/reyang), Approver
-- [Roger Coll](https://github.com/rogercoll), Maintainer
-- [Ziqi Zhao](https://github.com/fatsheep9146), Approver
+```bash
+cd /workspaces
 
-For more information about the emeritus role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#emeritus-maintainerapprovertriager).
+git clone https://github.com/cloudops-engineering/ecom-project-astronomy.git
 
-### Thanks to all the people who have contributed
+cd ecom-project-astronomy
 
-[![contributors](https://contributors-img.web.app/image?repo=open-telemetry/opentelemetry-demo)](https://github.com/open-telemetry/opentelemetry-demo/graphs/contributors)
+git switch develop
 
-[docs]: https://opentelemetry.io/docs/demo/
+git pull --ff-only origin develop
 
-<!-- Links for Demos featuring the Astronomy Shop section -->
+ls -la
+```
 
-[AlibabaCloud LogService]: https://github.com/aliyun-sls/opentelemetry-demo
-[Amazon Web Services]: https://github.com/aws-observability/observability-best-practices/blob/main/sandbox/otel-demo-thegame/README.md
-[AppDynamics]: https://community.splunk.com/t5/AppDynamics-Knowledge-Base/How-to-observe-Kubernetes-deployment-of-OpenTelemetry-demo-app/ta-p/741454
-[Apache Doris]: https://github.com/apache/doris-opentelemetry-demo
-[Aspecto]: https://github.com/aspecto-io/opentelemetry-demo
-[Axiom]: https://play.axiom.co/axiom-play-qf1k/dashboards/otel.traces.otel-demo-traces
-[Axoflow]: https://axoflow.com/opentelemetry-support-in-more-detail-in-axosyslog-and-syslog-ng/
-[Azure Data Explorer]: https://github.com/Azure/Azure-kusto-opentelemetry-demo
-[Bronto]: https://docs.bronto.io/getting-started/otel-demo
-[Causely]: https://github.com/causely-oss/otel-demo
-[ClickStack]: https://github.com/ClickHouse/opentelemetry-demo
-[Coralogix]: https://coralogix.com/blog/how-to-configure-the-otel-community-demo-app-to-send-telemetry-data-to-coralogix/
-[Dash0]: https://github.com/dash0hq/opentelemetry-demo
-[Datadog]: https://docs.datadoghq.com/opentelemetry/guide/otel_demo_to_datadog
-[Dynatrace]: https://www.dynatrace.com/news/blog/opentelemetry-demo-application-with-dynatrace/
-[Elastic]: https://github.com/elastic/opentelemetry-demo
-[Google Cloud]: https://github.com/GoogleCloudPlatform/opentelemetry-demo
-[Grafana Labs]: https://github.com/grafana/opentelemetry-demo
-[Guance]: https://github.com/GuanceCloud/opentelemetry-demo
-[Honeycomb.io]: https://github.com/honeycombio/opentelemetry-demo
-[Instana]: https://github.com/instana/opentelemetry-demo
-[Kloudfuse]: https://github.com/kloudfuse/opentelemetry-demo
-[Kopai]: https://github.com/kopai-app/opentelemetry-demo/tree/main/kopai
-[Last9]: https://last9.io/docs/integrations-opentelemetry-demo/
-[Liatrio]: https://github.com/liatrio/opentelemetry-demo
-[Logz.io]: https://logz.io/learn/how-to-run-opentelemetry-demo-with-logz-io/
-[New Relic]: https://github.com/newrelic/opentelemetry-demo
-[Oodle]: https://blog.oodle.ai/meet-oodle-unified-and-ai-native-observability/
-[OpenSearch]: https://github.com/opensearch-project/opentelemetry-demo
-[OpenObserve]: https://openobserve.ai/blog/opentelemetry-astronomy-shop-demo/
-[Oracle]: https://github.com/oracle-quickstart/oci-o11y-solutions/blob/main/knowledge-content/opentelemetry-demo
-[Parseable]: https://www.parseable.com/blog/open-telemetry-demo-with-parseable-a-complete-observability-setup
-[Rootprint]: https://demo.rootprint.io
-[Sentry]: https://github.com/getsentry/opentelemetry-demo
-[ServiceNow Cloud Observability]: https://docs.lightstep.com/otel/quick-start-operator#send-data-from-the-opentelemetry-demo
-[SigNoz]: https://signoz.io/blog/opentelemetry-demo/
-[SolarWinds Observability]: https://github.com/solarwinds/opentelemetry-demo
-[Splunk]: https://github.com/signalfx/opentelemetry-demo
-[Sumo Logic]: https://www.sumologic.com/blog/common-opentelemetry-demo-application/
-[Tayga]: https://softberries.github.io/tayga/getting-started/otel-demo/
-[TelemetryHub]: https://github.com/TelemetryHub/opentelemetry-demo/tree/telemetryhub-backend
-[Teletrace]: https://github.com/teletrace/opentelemetry-demo
-[Tinybird]: https://github.com/tinybirdco/opentelemetry-demo
-[Trace0]: https://github.com/Trace0-HQ/opentelemetry-demo
-[Tracetest]: https://github.com/kubeshop/opentelemetry-demo
-[Tsuga]: https://github.com/tsuga-dev/opentelemetry-demo-fork
-[Uptrace]: https://github.com/uptrace/uptrace/tree/master/example/opentelemetry-demo
-[VictoriaMetrics]: https://github.com/VictoriaMetrics-Community/opentelemetry-demo
+Skip cloning if the Codespace already contains the repository.
+
+Verify the repository:
+
+```bash
+pwd
+git branch
+git remote -v
+git rev-parse HEAD
+```
+
+## 8. Prepare Environment Configuration
+
+Check whether the required environment files exist:
+
+```bash
+ls -la
+```
+
+If `.env` and `.env.override` are missing, recover them from a compatible upstream revision.
+
+```bash
+UPSTREAM_REF=bc82e79f8e7224c4604e9f6bf1df2d81cd471d73
+
+UPSTREAM_BASE="https://raw.githubusercontent.com/open-telemetry/opentelemetry-demo/$UPSTREAM_REF"
+
+umask 077
+
+if [ ! -f .env ]; then
+  curl -fL "$UPSTREAM_BASE/.env" -o .env
+fi
+
+if [ ! -f .env.override ]; then
+  curl -fL "$UPSTREAM_BASE/.env.override" -o .env.override
+fi
+```
+
+Verify the files:
+
+```bash
+ls -l .env .env.override
+```
+
+Never commit personal access tokens, passwords or sensitive environment variables.
+
+## 9. Understand Docker Compose Files
+
+| File | Description |
+|---|---|
+| compose.yaml | Core application microservices |
+| compose.full.yaml | Additional services including Kafka |
+| compose.observability.yaml | Monitoring and observability services |
+| compose.extras.yaml | Optional customizations |
+| .env | Environment configuration |
+| .env.override | Local configuration overrides |
+| Makefile | Automated application management commands |
+
+## 10. Validate Application Configuration
+
+```bash
+export DEMO_VERSION=3.2.0
+export LOCUST_AUTOSTART=false
+```
+
+Validate the Compose configuration:
+
+```bash
+docker compose --env-file .env --env-file .env.override -f compose.yaml config --quiet
+```
+
+List all application services:
+
+```bash
+docker compose --env-file .env --env-file .env.override -f compose.yaml config --services
+```
+
+## 11. Deploy the Application
+
+```bash
+docker compose --env-file .env --env-file .env.override -f compose.yaml up -d --no-build
+```
+
+### Command Explanation
+
+- `up`: Creates and starts containers.
+- `-d`: Runs containers in detached mode.
+- `--no-build`: Uses existing container images instead of building them.
+- `DEMO_VERSION`: Specifies the application image version.
+- `LOCUST_AUTOSTART=false`: Disables automatic load generation.
+
+## 12. Verify Application Deployment
+
+Check running containers:
+
+```bash
+docker compose ps
+docker ps
+```
+
+Inspect resource consumption:
+
+```bash
+docker stats --no-stream
+```
+
+Verify HTTP connectivity:
+
+```bash
+curl -I http://localhost:8080
+```
+
+Expected result: HTTP 200 OK.
+
+An HTTP 200 response confirms frontend connectivity but does not guarantee that every microservice is functioning correctly.
+
+## 13. Access Application in Browser
+
+1. Open the Ports tab in GitHub Codespaces.
+2. Select Forward a Port.
+3. Enter port 8080.
+4. Keep port visibility Private.
+5. Click Open in Browser.
+
+## 14. Functional Testing
+
+- [ ] Verify application homepage.
+- [ ] Browse available products.
+- [ ] Add a product to the cart.
+- [ ] Perform a demo checkout using dummy data.
+- [ ] Verify application logs.
+- [ ] Confirm container health.
+
+## 15. Troubleshooting
+
+### High CPU Utilization
+
+```bash
+top
+```
+
+```bash
+ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -15
+```
+
+```bash
+docker stats --no-stream
+```
+
+If the load generator is identified as the source of unnecessary CPU consumption:
+
+```bash
+docker compose stop load-generator
+```
+
+Identify the root cause before stopping any process.
+
+### Container Failure
+
+```bash
+docker compose ps -a
+```
+
+```bash
+docker compose logs --tail=100 frontend
+```
+
+```bash
+docker compose logs --tail=100 frontend-proxy
+```
+
+### System Resource Verification
+
+```bash
+uptime
+free -h
+df -h
+```
+
+## 16. Optional: Deploy Monitoring Stack
+
+After confirming resource availability and core application functionality:
+
+```bash
+make start-minimal
+```
+
+| Service | URL Path |
+|---|---|
+| Astronomy Shop | / |
+| Grafana | /grafana/ |
+| Jaeger | /jaeger/ui/ |
+| Load Generator | /loadgen/ |
+| Feature Flags | /feature/ |
+
+Use the private forwarded Codespaces URL to access these services.
+
+## 17. Application Cleanup
+
+For the core deployment:
+
+```bash
+docker compose --env-file .env --env-file .env.override -f compose.yaml down
+```
+
+If the optional monitoring stack was started:
+
+```bash
+docker compose --env-file .env --env-file .env.override \
+  -f compose.yaml -f compose.observability.yaml \
+  -f compose.extras.yaml down
+```
+
+```bash
+docker ps -a
+docker system df
+```
+
+Stop the Codespace when the exercise is finished.
+
+Avoid removing persistent volumes without approval.
+
+## 18. Definition of Done
+
+- [ ] GitHub Codespace configured.
+- [ ] Docker and Docker Compose verified.
+- [ ] Application configuration validated.
+- [ ] Application containers running.
+- [ ] Application accessible in browser.
+- [ ] Functional testing completed.
+- [ ] Resource utilization and logs reviewed.
+- [ ] Implementation evidence documented in Confluence.
+- [ ] Application cleanup completed.
+- [ ] Jira ticket updated and reviewed.
+
+## 19. Interview Scenarios
+
+1. Why do we validate an existing application before migrating it to the cloud?
+2. What happens when hidden configuration files are missing?
+3. Why is Docker Compose useful for microservices applications?
+4. What is the difference between building and pulling Docker images?
+5. How would you troubleshoot high CPU utilization?
+6. Why is HTTP 200 insufficient to confirm complete application health?
+7. How would you troubleshoot a running container that is not accessible through the browser?
+8. How do you document implementation evidence and close a Jira ticket?
+
+## 20. References
+
+- [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo)
+- [Docker Deployment Documentation](https://opentelemetry.io/docs/demo/docker-deployment/)
+- [GitHub Codespaces](https://docs.github.com/en/codespaces)
+- [Jira Ticket ECD-13](https://abhipraydh96.atlassian.net/browse/ECD-13)
+
+---
+
+**Maintained by CloudOps Engineering**
+
+This is a practical DevOps training project based on the open-source OpenTelemetry Astronomy Shop application.

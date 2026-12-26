@@ -282,8 +282,8 @@ Use `sudo` in this training runbook. Membership in the Docker group grants root-
 For a fresh deployment:
 
 ```bash
-git clone https://github.com/cloudops-engineering/ecom-project-astronomy.git
-cd ecom-project-astronomy
+git clone https://github.com/codex-retail/prj-retailsphere.git
+cd prj-retailsphere
 git switch develop
 git status
 git rev-parse HEAD

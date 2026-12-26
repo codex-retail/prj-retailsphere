@@ -1,4 +1,3 @@
-
 # Astronomy Shop — Lightweight AWS EC2 Deployment
 
 > CloudOps Engineering | E-Commerce DevSecOps Project | Phase 1 — Development environment
@@ -282,8 +281,8 @@ Use `sudo` in this training runbook. Membership in the Docker group grants root-
 For a fresh deployment:
 
 ```bash
-git clone https://github.com/codex-retail/prj-retailsphere.git
-cd prj-retailsphere
+git clone https://github.com/cloudops-engineering/ecom-project-astronomy.git
+cd ecom-project-astronomy
 git switch develop
 git status
 git rev-parse HEAD
